@@ -1281,7 +1281,7 @@ index 2aff9949be20a794730e48c150945456feec1a32..538040567152809f1e614969b858fa6c
                      break;
                  }
 diff --git a/net/minecraft/world/entity/EntityType.java b/net/minecraft/world/entity/EntityType.java
-index 9cd12e7781349a2d0b1dd2c41651409af1684db5..1dd323e48ac85e607051026b16170aab63f11415 100644
+index b996988574825afb6032fbc29cfb543e50069315..aa1a459f8e659ae23f0ee2fcdca1aac38ed99266 100644
 --- a/net/minecraft/world/entity/EntityType.java
 +++ b/net/minecraft/world/entity/EntityType.java
 @@ -80,6 +80,13 @@ public class EntityType<T extends Entity> implements EntityTypeTest<Entity, T>,
@@ -1314,7 +1314,7 @@ index 9cd12e7781349a2d0b1dd2c41651409af1684db5..1dd323e48ac85e607051026b16170aab
          this.factory = factory;
          this.category = category;
          this.canSpawnFarFromPlayer = canSpawnFarFromPlayer;
-@@ -748,7 +761,7 @@ public class EntityType<T extends Entity> implements EntityTypeTest<Entity, T>,
+@@ -749,7 +762,7 @@ public class EntityType<T extends Entity> implements EntityTypeTest<Entity, T>,
                  this.lootTable.get(name),
                  this.requiredFeatures,
                  this.allowedInPeaceful,
@@ -1324,7 +1324,7 @@ index 9cd12e7781349a2d0b1dd2c41651409af1684db5..1dd323e48ac85e607051026b16170aab
          }
      }
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index 209769192be4d333844e51fb5b0737c5c1ff3167..7f48e114be6dc20150f2c595f2b841f9d65740e6 100644
+index e2c4de892db8a46374f6f993e18ade358713d077..82991a659b9b1ff42c549765a6a8c3579c953ca4 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -197,6 +197,9 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
@@ -1337,7 +1337,7 @@ index 209769192be4d333844e51fb5b0737c5c1ff3167..7f48e114be6dc20150f2c595f2b841f9
  
      @Override
      public final void moonrise$setEntityLookup(final ca.spottedleaf.moonrise.patches.chunk_system.level.entity.EntityLookup entityLookup) {
-@@ -894,6 +897,9 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -898,6 +901,9 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
          this.damageSources = new DamageSources(registryAccess);
          this.entityLookup = new ca.spottedleaf.moonrise.patches.chunk_system.level.entity.dfl.DefaultEntityLookup(this); // Paper - rewrite chunk system
          this.chunkPacketBlockController = this.paperConfig().anticheat.antiXray.enabled ? new io.papermc.paper.antixray.ChunkPacketBlockControllerAntiXray(this, executor) : io.papermc.paper.antixray.ChunkPacketBlockController.NO_OPERATION_INSTANCE; // Paper - Anti-Xray
@@ -1347,7 +1347,7 @@ index 209769192be4d333844e51fb5b0737c5c1ff3167..7f48e114be6dc20150f2c595f2b841f9
      }
  
      public int getNextEntityId() {
-@@ -1532,11 +1538,15 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1536,11 +1542,15 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
      }
  
      public void tickBlockEntities() {
@@ -1363,7 +1363,7 @@ index 209769192be4d333844e51fb5b0737c5c1ff3167..7f48e114be6dc20150f2c595f2b841f9
          // Paper - Fix MC-117075 use removeAll - remove iterator in favour of indexed for loop, ensuring compile error if something uses iter incorrectly
          boolean tickBlockEntities = this.tickRateManager().runsNormally();
  
-@@ -1560,6 +1570,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1564,6 +1574,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
          }
  
          blockEntityTickers.removeAll(toRemove); // Paper - Fix MC-117075 use removeAll // Folia - regionised ticking
